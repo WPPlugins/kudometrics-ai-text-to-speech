@@ -4,111 +4,148 @@ Tags: text to speech, audio player, tts, read aloud, voice reader
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Turn your written blog posts into natural audio so visitors can listen with one click. 100% Free forever with zero setup or API keys needed.
+Free text to speech WordPress plugin with an audio player. Browser voices, no API key. Optional Pro add-on for AI voices.
 
 == Description ==
 
-**KudoMetrics AI Text to Speech** turns your written blog posts and articles into natural speech audio so your website visitors can listen with a single click. Includes customizable audio player, listen buttons, and local storage.
+KudoMetrics AI Text to Speech is a free text to speech WordPress plugin with a customizable audio player. It lets visitors listen to your articles instead of reading them, using the voices built into their browser, so there is no API key, speech account or subscription to set up.
 
-Many people prefer listening to articles while driving, cooking, walking, or multitasking. By adding an audio player to your website, you make your content accessible to everyone, keep visitors on your website much longer, and give your readers a modern, podcast-style experience!
+The free plugin plays speech live in the browser. It doesn't create audio files, and available voices depend on each visitor's browser and operating system.
 
-Best of all, **this Free plugin works immediately out of the box**. There are zero API keys to copy, zero monthly fees, and no sign-up forms required.
+### How it works
 
----
+1. You choose where the player appears and which post types get it.
+2. A visitor presses Play on the player.
+3. Their browser reads the article aloud using its built-in speech voices.
 
-### 🌟 Why Add Audio to Your Blog Posts?
+### Free features
 
-* **Keep Visitors on Your Website Longer**: When visitors listen to your articles, they stay on your site for minutes instead of seconds.
-* **Help Busy Readers**: People who don't have time to read long text can simply press play and listen.
-* **Better Accessibility**: Visitors with visual impairments or learning difficulties can easily enjoy all your articles.
-* **Multi-Tasking Friendly**: Your audience can listen on their phone, tablet, or laptop while doing everyday tasks.
+* **Browser voice** – Choose a woman, man or device default voice preference, and use Test Voice Now to try it from the settings page.
+* **Audio player controls** – Play and pause, playback progress and time, volume and mute, and five speeds: 0.75x, 1x, 1.25x, 1.5x and 2x.
+* **Four player themes** – Clean White, Dark Modern, Compact Mini-Bar and Card with Soft Shadow, plus Custom Colors for the accent, background, text and title, slider track and border.
+* **Layout options** – Set your own player title, choose a size (Standard, Small, Large or Play Button Only), maximum width, corner roundness and alignment, and check the result in the live preview.
+* **Placement** – Show the player above or below your content, or add it anywhere with the shortcode `[ai_tts_player]`. The shortcode `[kudometrics_player]` works too.
+* **Post types** – Choose any public post type. Posts are selected by default.
+* **Automatic Audio on Publish** – Make audio ready automatically when you publish a new article.
+* **Editor integration** – See each post's audio status (Not Generated, Ready, Outdated or Failed) in the block editor panel or the Classic editor box, with Generate Audio, Regenerate Audio and Delete Audio buttons. A post shows Outdated when its content changes after audio was made.
+* **Storage check** – A local storage setting with Check Storage and Check Permissions tools.
+* **Diagnostic error logging** – Optional, off by default.
+* **Clean Up on Uninstall** – Optional, off by default. When switched on, deleting the plugin removes its settings and saved post data.
 
----
+### Before you start
 
-### 🚀 Free Features Included
+Browser voices can sound different on different devices. The plugin doesn't guarantee search rankings, time on page or other engagement results.
 
-* **100% Free Browser Web Speech**: Speaks articles out loud directly in the visitor's browser. Works instantly on mobile phones, tablets, and computers.
-* **Zero Setup Required**: No complex settings, no credit card, and no API keys needed. Install, activate, and you are ready!
-* **Beautiful Audio Player**: Clean, mobile-friendly audio player with play/pause button, progress seek bar, and listening time counter.
-* **Adjustable Listening Speed**: Readers can choose their preferred speed (0.75x, 1x, 1.25x, 1.5x, 2x) to finish articles faster.
-* **Volume and Mute Controls**: Easy volume slider and one-click mute button.
-* **Multiple Player Themes**: Choose from Clean White (Light Mode), Dark Modern (Night Mode), Compact Mini-Bar, or Soft Card.
-* **Automatic Placement**: Choose to show the audio player above your article, below your content, or insert it anywhere using a simple shortcode: `[ai_tts_player]`.
-* **Automatic Publishing Support**: Make the audio player ready automatically whenever you publish a new article.
-* **Safe Local Storage**: Audio files are safely stored inside your WordPress uploads folder (`wp-content/uploads/kudometrics-tts/`).
-* **Clean Database Guarantee**: Optional setting to clean up all data if the plugin is ever removed, keeping your WordPress database fast and clean.
-* **100% Privacy-Friendly**: We do not collect personal data, track your visitors, or use tracking cookies.
+### Optional: KudoMetrics AI Text to Speech Pro
 
----
+This free plugin works on its own. If you want AI voices and audio files, [KudoMetrics AI Text to Speech Pro](https://kudometrics.com/ai-text-to-speech-pro/) is a premium add-on that extends this plugin with OpenAI, ElevenLabs, Google Cloud, Microsoft Azure, Amazon Polly and self-hosted Ollama voices, Amazon S3 and Cloudflare R2 storage, a bulk generation queue, automatic regeneration after edits and play counts.
 
-### 👑 Need Cloud AI Voices? Upgrade to Pro!
-
-If you want ultra-realistic cloud voices and automated cloud storage, check out **KudoMetrics AI Text to Speech Pro** (OpenAI, ElevenLabs, and Ollama are Pro features):
-
-* **OpenAI Audio Voices (Pro)**: Connect your OpenAI key to use natural voices (`alloy`, `echo`, `fable`, `onyx`, `nova`, `shimmer`).
-* **ElevenLabs Voices (Pro)**: High-fidelity human-like voices powered by ElevenLabs.
-* **Self-Hosted Ollama (Pro)**: 100% private speech generation with your own Ollama server.
-* **Google Cloud, Microsoft Azure & AWS Polly (Pro)**: Connect your favorite cloud providers.
-* **Cloud Storage Offloading (Pro)**: Save server storage by offloading MP3 audio to **Amazon S3** or **Cloudflare R2**.
-* **Bulk Audio Generation (Pro)**: Convert hundreds of existing articles into audio in the background with a single click.
-* **Listening Analytics (Pro)**: See how many people listened to your articles and average listen duration.
+Pro requires this free plugin to be installed and active. Speech service and storage charges from those providers are separate from your Pro license.
 
 == Installation ==
 
-Installing KudoMetrics AI Text to Speech takes less than 2 minutes:
-
-1. In your WordPress admin dashboard, go to **Plugins -> Add New**.
-2. Search for **KudoMetrics AI Text to Speech**.
-3. Click **Install Now**, and then click **Activate**.
-4. Go to **Settings -> AI TTS Player** to pick your favorite player theme and choose which pages to show audio on.
-5. Visit any blog post on your site to see your brand-new audio player in action!
+1. In your WordPress dashboard, go to Plugins > Add New Plugin and search for "KudoMetrics AI Text to Speech".
+2. Click Install Now, then Activate. You can also upload the plugin ZIP under Plugins > Add New Plugin > Upload Plugin.
+3. Open AI Text to Speech in your admin menu.
+4. On the General tab, choose your voice and check the post types where the player should appear.
+5. On the Audio Player tab, pick a theme, set the title and placement, and save your changes.
+6. Visit a post to see the player.
 
 == Frequently Asked Questions ==
 
-= Is this plugin really 100% free? =
-Yes! The Free Browser Voice feature uses the speech technology built into every modern web browser (Google Chrome, Apple Safari, Mozilla Firefox, Microsoft Edge). It is completely free forever with no limits and no fees.
+= Is there a free text to speech plugin for WordPress? =
+Yes. KudoMetrics AI Text to Speech works with browser voices and needs no API key, speech account or subscription.
 
-= Do I need to create an external account or enter API keys? =
-No. The free plugin requires zero accounts, zero sign-ups, and zero API keys. It works right away as soon as you activate it.
+= How do I add text to speech to WordPress? =
+Install and activate the plugin, open AI Text to Speech in your admin menu, choose the post types and player style, and save. The player then appears on your posts.
 
-= Can visitors listen to audio on mobile phones? =
-Yes! The audio player is fully responsive and works smoothly on iPhones, iPads, Android phones, tablets, and desktop computers.
+= What is the best text to speech plugin for WordPress? =
+It depends on what you need. If you want a free listen button that works with no setup, browser voices are enough, and this plugin does that. If you want AI voices and stored audio files, the optional Pro add-on adds six AI speech services and Amazon S3 or Cloudflare R2 storage. Compare voice quality, setup, storage and cost before you choose.
 
-= Where can I place the audio player on my posts? =
-You can automatically place it above the post content, below the content, or insert it anywhere inside your post using the shortcode:
-`[ai_tts_player]`
+= What does the audio player do? =
+The player appears on your posts with play and pause, progress and time, volume and mute, and five speeds. It plays the speech made from your post text.
 
-= Can I change the listening speed? =
-Yes! Visitors can choose from 5 listening speeds: 0.75x, 1x (normal), 1.25x, 1.5x, or 2x.
+= Does it use AI voices? =
+No. The free plugin uses the voices built into your visitor's browser. AI voices are part of the optional Pro add-on.
 
-= Does this plugin slow down my website? =
-Not at all. The plugin is super lightweight (less than 50 KB), uses vanilla CSS and JavaScript, and loads only on the pages where you enable the audio player.
+= Does it create MP3 files? =
+No. Speech plays live in the visitor's browser, so no audio file is created.
 
-= Does this plugin track my visitors? =
-No. We respect user privacy. This plugin does not collect telemetry, track your visitors, or set tracking cookies.
+= Why do voices sound different on different devices? =
+Browser voices come from each visitor's browser and operating system, so they can vary.
+
+= Does the plugin send my content to another service? =
+No. The plugin itself doesn't connect to any external service. Whether your browser processes a voice on the device or online depends on the browser and the voice, so check your browser's documentation.
+
+= Where are the settings? =
+Open AI Text to Speech in your WordPress admin menu. The tabs are General, Audio Player, Audio Storage and Advanced & Privacy.
+
+= Which post types can have the player? =
+Any public post type. Posts are selected by default, and you can check others on the General tab.
+
+= How do I place the player manually? =
+Set Player Position to the manual option, then add `[ai_tts_player]` where you want the player. `[kudometrics_player]` also works.
+
+= Does it work with the block editor and the Classic editor? =
+Yes. You'll see each post's audio status in the block editor panel or in the Classic editor box.
+
+= What does Outdated mean in the editor? =
+The post's content changed after its audio was made. Use Regenerate Audio to refresh it.
+
+= Can visitors change the speed? =
+Yes. The player offers 0.75x, 1x, 1.25x, 1.5x and 2x, and you can switch the speed button on or off.
+
+= Does it work on mobile? =
+The player uses a responsive layout. Browser voice availability depends on the visitor's device and browser.
+
+= Will audio improve my SEO or time on page? =
+We can't promise that. Audio gives visitors another way to enjoy your content, but rankings and engagement depend on many factors.
+
+= Do I need the free plugin to use Pro? =
+Yes. Pro is a premium add-on that extends this plugin. Install and activate this free plugin first, then activate Pro.
+
+= What happens to my data if I delete the plugin? =
+By default, your settings and post data stay. If you switch on Clean Up on Uninstall under Advanced & Privacy, deleting the plugin removes its settings and saved post data.
+
+== External Services ==
+
+This plugin doesn't connect to any external service and doesn't send your content or visitor data anywhere.
+
+Speech uses the Web Speech API built into the visitor's browser. Depending on the browser and the voice chosen, the browser itself may process speech on the device or through its own online service. That processing is done by the browser, not by this plugin.
+
+The settings screen contains a link to the Pro add-on page at https://kudometrics.com/ai-text-to-speech-pro/. Nothing is sent to that address unless you choose to open the link.
+
+== Privacy ==
+
+The plugin doesn't set tracking cookies and doesn't collect visitor data.
+
+It stores your settings in your WordPress database. For each post it stores audio status information: the status, the voice and provider used, a content fingerprint used to detect edits, timestamps and any error message. If you switch on Diagnostic Error Logging, error messages are written to a log on your site. Clean Up on Uninstall removes this data when you delete the plugin.
 
 == Screenshots ==
 
-1. General Settings: Easy step-by-step wizard to choose voice settings and display locations.
-2. Audio Player Styles: Pick from Clean White, Dark Modern, Compact, or Soft Card themes with live interactive preview.
-3. Storage Settings: Safe local storage inside your WordPress uploads folder.
-4. Frontend Audio Player: Responsive, mobile-friendly audio player with play/pause and speed selector.
-5. Post Editor Integration: View audio status right inside the WordPress Gutenberg and Classic editor.
+1. The General tab, where you choose your voice and the post types that show the player.
+2. The Audio Player tab, with theme choices, colors and a live preview.
+3. The Audio Storage tab with the local storage checks.
+4. The audio player on a post.
+5. The audio status panel in the post editor.
 
 == Changelog ==
 
+= 1.0.2 =
+* Updated plugin documentation, FAQ, and Pro add-on compatibility details.
+* Added top-level AI Text to Speech admin menu and Pro active notice bar.
+* Cleaned up Free plugin settings and improved Pro extension hooks.
+
 = 1.0.1 =
-* Plugin description: Updated the description to show that OpenAI, ElevenLabs and Ollama are Pro features.
-* Security: Sanitized the $_POST data before passing it to the extension hook.
-* Contributor: Changed the Readme username from kudometrics to kudometricsllc.
+* Updated the description to show that OpenAI, ElevenLabs and Ollama are Pro features.
+* Sanitized the $_POST data before passing it to the extension hook.
+* Changed the readme contributor username from kudometrics to kudometricsllc.
 * Initial public release on WordPress.org.
-* Convert blog posts and pages into natural speech with one click.
-* 100% Free Browser Web Speech synthesis support with zero API keys required.
+* Browser Web Speech support with no API key required.
 * Audio player and listen buttons for posts and pages.
-* Customizable audio player themes, listening speeds, volume, and positioning.
-* Safe local storage in WordPress media library.
-* Full integration with Gutenberg editor and Classic Editor.
+* Player themes, listening speeds, volume controls and positioning.
+* Block editor and Classic editor integration.

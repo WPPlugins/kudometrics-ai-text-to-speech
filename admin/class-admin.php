@@ -11,8 +11,6 @@ class AI_TTS_Player_Admin {
         add_action( 'admin_menu', [ __CLASS__, 'register_admin_menu' ] );
         add_action( 'admin_init', [ __CLASS__, 'save_settings' ] );
         add_action( 'add_meta_boxes', [ __CLASS__, 'register_meta_boxes' ] );
-        add_action( 'admin_head', [ __CLASS__, 'suppress_external_admin_notices' ] );
-        add_action( 'in_admin_header', [ __CLASS__, 'suppress_external_admin_notices' ], 1 );
 
         // AJAX handlers
         add_action( 'wp_ajax_ai_tts_test_connection', [ __CLASS__, 'ajax_test_connection' ] );
@@ -21,21 +19,20 @@ class AI_TTS_Player_Admin {
         add_action( 'wp_ajax_ai_tts_get_post_status', [ __CLASS__, 'ajax_get_post_status' ] );
     }
 
-    public static function suppress_external_admin_notices(): void {
-        $screen = get_current_screen();
-        if ( ! $screen || ( false === strpos( $screen->id, 'ai-tts' ) && false === strpos( $screen->id, 'kudometrics' ) ) ) {
-            return;
-        }
-
-        remove_all_actions( 'admin_notices' );
-        remove_all_actions( 'all_admin_notices' );
-        remove_all_actions( 'user_admin_notices' );
-        remove_all_actions( 'network_admin_notices' );
-    }
-
     public static function register_admin_menu(): void {
-        add_options_page(
-            __( 'KudoMetrics AI Text to Speech', 'kudometrics-ai-text-to-speech' ),
+        add_menu_page(
+            __( 'AI Text to Speech', 'kudometrics-ai-text-to-speech' ),
+            __( 'AI Text to Speech', 'kudometrics-ai-text-to-speech' ),
+            'manage_options',
+            'ai-tts-player',
+            [ __CLASS__, 'render_settings_page' ],
+            'dashicons-microphone',
+            81
+        );
+
+        add_submenu_page(
+            'ai-tts-player',
+            __( 'AI Text to Speech', 'kudometrics-ai-text-to-speech' ),
             __( 'AI Text to Speech', 'kudometrics-ai-text-to-speech' ),
             'manage_options',
             'ai-tts-player',
@@ -52,6 +49,11 @@ class AI_TTS_Player_Admin {
     }
 
     public static function save_settings(): void {
+        // Only process submissions from the free plugin settings page.
+        if ( ! isset( $_REQUEST['page'] ) || 'ai-tts-player' !== $_REQUEST['page'] ) {
+            return;
+        }
+
         if ( ! isset( $_POST['ai_tts_save_settings_nonce'] ) ) {
             return;
         }
@@ -144,46 +146,7 @@ class AI_TTS_Player_Admin {
             AI_TTS_Player_Settings::set( 'storage_engine', $storage );
         }
 
-        // OpenAI settings
-        if ( isset( $_POST['openai_api_key'] ) ) {
-            AI_TTS_Player_Settings::set( 'openai_api_key', sanitize_text_field( wp_unslash( $_POST['openai_api_key'] ) ) );
-        }
-        if ( isset( $_POST['openai_model'] ) ) {
-            AI_TTS_Player_Settings::set( 'openai_model', sanitize_text_field( wp_unslash( $_POST['openai_model'] ) ) );
-        }
-        if ( isset( $_POST['openai_voice'] ) ) {
-            AI_TTS_Player_Settings::set( 'openai_voice', sanitize_text_field( wp_unslash( $_POST['openai_voice'] ) ) );
-        }
-        if ( isset( $_POST['openai_speed'] ) ) {
-            AI_TTS_Player_Settings::set( 'openai_speed', sanitize_text_field( wp_unslash( $_POST['openai_speed'] ) ) );
-        }
-
-        // ElevenLabs settings
-        if ( isset( $_POST['elevenlabs_api_key'] ) ) {
-            AI_TTS_Player_Settings::set( 'elevenlabs_api_key', sanitize_text_field( wp_unslash( $_POST['elevenlabs_api_key'] ) ) );
-        }
-        if ( isset( $_POST['elevenlabs_model'] ) ) {
-            AI_TTS_Player_Settings::set( 'elevenlabs_model', sanitize_text_field( wp_unslash( $_POST['elevenlabs_model'] ) ) );
-        }
-        if ( isset( $_POST['elevenlabs_voice'] ) ) {
-            AI_TTS_Player_Settings::set( 'elevenlabs_voice', sanitize_text_field( wp_unslash( $_POST['elevenlabs_voice'] ) ) );
-        }
-
-        // Ollama settings
-        if ( isset( $_POST['ollama_endpoint'] ) ) {
-            AI_TTS_Player_Settings::set( 'ollama_endpoint', esc_url_raw( wp_unslash( $_POST['ollama_endpoint'] ) ) );
-        }
-        if ( isset( $_POST['ollama_model'] ) ) {
-            AI_TTS_Player_Settings::set( 'ollama_model', sanitize_text_field( wp_unslash( $_POST['ollama_model'] ) ) );
-        }
-        if ( isset( $_POST['ollama_voice'] ) ) {
-            AI_TTS_Player_Settings::set( 'ollama_voice', sanitize_text_field( wp_unslash( $_POST['ollama_voice'] ) ) );
-        }
-        if ( isset( $_POST['ollama_timeout'] ) ) {
-            AI_TTS_Player_Settings::set( 'ollama_timeout', absint( $_POST['ollama_timeout'] ) );
-        }
-
-        // Fire action hook for Pro add-on or extensions to process extra settings (sanitized data)
+        // Allow Pro add-ons or extensions to process their own settings.
         $sanitized_post = map_deep( wp_unslash( $_POST ), 'sanitize_text_field' );
         do_action( 'kudometrics_tts_save_extra_settings', $sanitized_post );
 

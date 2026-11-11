@@ -33,37 +33,6 @@ class AI_TTS_Player_Settings {
             // Browser Web Speech
             'webspeech_voice'            => 'female',
 
-            // OpenAI BYOK
-            'openai_api_key'             => '',
-            'openai_model'               => 'tts-1',
-            'openai_voice'               => 'alloy',
-            'openai_speed'               => '1.0',
-
-            // ElevenLabs BYOK
-            'elevenlabs_api_key'         => '',
-            'elevenlabs_model'           => 'eleven_multilingual_v2',
-            'elevenlabs_voice'           => '21m00Tcm4TlvDq8ikWAM', // Rachel default
-
-            // Ollama Self-Hosted
-            'ollama_endpoint'            => 'http://localhost:11434',
-            'ollama_model'               => 'llama3',
-            'ollama_voice'               => 'default',
-            'ollama_timeout'             => 60,
-
-            // S3 Storage
-            's3_bucket'                  => '',
-            's3_region'                  => 'us-east-1',
-            's3_access_key'              => '',
-            's3_secret_key'              => '',
-            's3_public_url'              => '',
-
-            // Cloudflare R2 Storage
-            'r2_account_id'              => '',
-            'r2_bucket'                  => '',
-            'r2_access_key'              => '',
-            'r2_secret_key'              => '',
-            'r2_public_url'              => '',
-
             // Advanced
             'debug_logging'              => 0,
             'remove_data_on_uninstall'   => 0,

@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       KudoMetrics AI Text to Speech
  * Plugin URI:        https://wordpress.org/plugins/kudometrics-ai-text-to-speech/
- * Description:       Convert posts and articles to speech using Browser Web Speech, with support for Pro features like OpenAI, ElevenLabs, and Ollama. Includes customizable audio player, local storage, and Gutenberg & Classic editor support.
- * Version:           1.0.1
+ * Description:       Convert posts and articles to speech using the visitor's browser Web Speech API. Includes a customizable audio player, local storage, and Gutenberg & Classic editor support.
+ * Version:           1.0.2
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            KudoMetrics
@@ -16,14 +16,9 @@
 
 defined( 'ABSPATH' ) || exit;
 
-// If Pro version is active, Free should not load to avoid duplicate classes
-if ( defined( 'KUDOMETRICS_TTS_PRO_VERSION' ) ) {
-    return;
-}
-
 // Version and identity constants
 if ( ! defined( 'KUDOMETRICS_TTS_VERSION' ) ) {
-    define( 'KUDOMETRICS_TTS_VERSION', '1.0.1' );
+    define( 'KUDOMETRICS_TTS_VERSION', '1.0.2' );
     define( 'KUDOMETRICS_TTS_FILE', __FILE__ );
     define( 'KUDOMETRICS_TTS_PATH', plugin_dir_path( __FILE__ ) );
     define( 'KUDOMETRICS_TTS_URL', plugin_dir_url( __FILE__ ) );
@@ -69,9 +64,6 @@ if ( is_admin() || ( defined( 'DOING_AJAX' ) && DOING_AJAX ) || ( function_exist
  * Plugin activation hook.
  */
 function kudometrics_tts_activate() {
-    if ( defined( 'KUDOMETRICS_TTS_PRO_VERSION' ) ) {
-        return;
-    }
     AI_TTS_Player_Storage_Local::ensure_storage_dir();
     AI_TTS_Player_Settings::set_defaults();
 }

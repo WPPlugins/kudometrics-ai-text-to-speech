@@ -12,6 +12,20 @@ $ai_tts_post_types       = get_post_types( [ 'public' => true ], 'objects' );
 $ai_tts_selected_types   = (array) AI_TTS_Player_Settings::get( 'post_types', [ 'post' ] );
 ?>
 <div class="wrap ai-tts-admin-wrap">
+    <?php if ( defined( 'KUDOMETRICS_TTS_PRO_VERSION' ) ) : ?>
+        <!-- Pro Active Notice Bar (Matching Pro Page UI Design) -->
+        <div class="ai-tts-license-notice-bar" style="background: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid #2563eb; padding: 14px 20px; border-radius: 6px; margin: 16px 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+            <div style="display: flex; align-items: center; gap: 14px;">
+                <span class="dashicons dashicons-awards" style="color: #2563eb; font-size: 24px; width: 24px; height: 24px;"></span>
+                <div>
+                    <div style="font-weight: 600; color: #1e293b; font-size: 14px;"><?php esc_html_e( 'KudoMetrics AI Text to Speech Pro is Active', 'kudometrics-ai-text-to-speech' ); ?></div>
+                    <div style="color: #64748b; font-size: 13px; margin-top: 2px;"><?php esc_html_e( 'All 6 Pro AI voice engines, cloud storage offloading, and 1-click bulk generation are unlocked.', 'kudometrics-ai-text-to-speech' ); ?></div>
+                </div>
+            </div>
+            <a href="<?php echo esc_url( admin_url( 'admin.php?page=ai-tts-player-pro' ) ); ?>" class="button button-primary" style="background: #2563eb; border-color: #2563eb; font-weight: 500; padding: 6px 18px; height: auto; font-size: 13px; border-radius: 4px; text-decoration: none;"><?php esc_html_e( 'Open Pro Settings ➔', 'kudometrics-ai-text-to-speech' ); ?></a>
+        </div>
+    <?php endif; ?>
+
     <h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
     <p class="ai-tts-admin-subtitle" style="font-size: 14px; color: #50575e; margin: -10px 0 20px; line-height: 1.5;">
         <?php esc_html_e( 'Turn your written blog posts into audio so visitors can listen with one click. Listening keeps visitors on your website longer, helping more people discover and enjoy your articles.', 'kudometrics-ai-text-to-speech' ); ?>
@@ -47,10 +61,12 @@ $ai_tts_selected_types   = (array) AI_TTS_Player_Settings::get( 'post_types', [ 
             <span class="dashicons dashicons-shield"></span>
             <?php esc_html_e( 'Advanced & Privacy', 'kudometrics-ai-text-to-speech' ); ?>
         </button>
+        <?php if ( ! defined( 'KUDOMETRICS_TTS_PRO_VERSION' ) ) : ?>
         <button type="button" class="nav-tab nav-tab-pro-upgrade <?php echo $ai_tts_active_tab === 'upgrade' ? 'nav-tab-active' : ''; ?>" data-tab="upgrade" style="background: #eff6ff; color: #2563eb; border-color: #bfdbfe; font-weight: 700;">
             <span class="dashicons dashicons-star-filled" style="color: #2563eb;"></span>
             <?php esc_html_e( 'Upgrade to Pro', 'kudometrics-ai-text-to-speech' ); ?>
         </button>
+        <?php endif; ?>
         <?php do_action( 'kudometrics_tts_settings_tabs_nav' ); ?>
     </div>
 
@@ -398,6 +414,7 @@ $ai_tts_selected_types   = (array) AI_TTS_Player_Settings::get( 'post_types', [ 
             </table>
         </div>
 
+        <?php if ( ! defined( 'KUDOMETRICS_TTS_PRO_VERSION' ) ) : ?>
         <!-- TAB 5: UPGRADE TO PRO -->
         <div class="ai-tts-tab-content <?php echo $ai_tts_active_tab === 'upgrade' ? 'active' : ''; ?>" id="tab-upgrade">
             <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); margin-bottom: 20px;">
@@ -524,6 +541,7 @@ $ai_tts_selected_types   = (array) AI_TTS_Player_Settings::get( 'post_types', [ 
                 </div>
             </div>
         </div>
+        <?php endif; ?>
 
         <?php do_action( 'kudometrics_tts_settings_tabs_content' ); ?>
 
