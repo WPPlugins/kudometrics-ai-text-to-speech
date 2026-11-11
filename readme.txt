@@ -4,7 +4,7 @@ Tags: text to speech, audio player, tts, read aloud, voice reader
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,7 +42,7 @@ Browser voices can sound different on different devices. The plugin doesn't guar
 
 ### Optional: KudoMetrics AI Text to Speech Pro
 
-This free plugin works on its own. If you want AI voices and audio files, [KudoMetrics AI Text to Speech Pro](https://kudometrics.com/ai-text-to-speech-pro/) is a premium add-on that extends this plugin with OpenAI, ElevenLabs, Google Cloud, Microsoft Azure, Amazon Polly and self-hosted Ollama voices, Amazon S3 and Cloudflare R2 storage, a bulk generation queue, automatic regeneration after edits and play counts.
+This free plugin works on its own. If you want AI voices and audio files, [KudoMetrics AI Text to Speech Pro](https://kudometrics.com/wordpress-plugins/ai-text-to-speech) is a premium add-on that extends this plugin with OpenAI, ElevenLabs, Google Cloud, Microsoft Azure, Amazon Polly and self-hosted Ollama voices, Amazon S3 and Cloudflare R2 storage, a bulk generation queue, automatic regeneration after edits and play counts.
 
 Pro requires this free plugin to be installed and active. Speech service and storage charges from those providers are separate from your Pro license.
 
@@ -117,7 +117,7 @@ This plugin doesn't connect to any external service and doesn't send your conten
 
 Speech uses the Web Speech API built into the visitor's browser. Depending on the browser and the voice chosen, the browser itself may process speech on the device or through its own online service. That processing is done by the browser, not by this plugin.
 
-The settings screen contains a link to the Pro add-on page at https://kudometrics.com/ai-text-to-speech-pro/. Nothing is sent to that address unless you choose to open the link.
+The settings screen contains a link to the Pro add-on page at https://kudometrics.com/wordpress-plugins/ai-text-to-speech. Nothing is sent to that address unless you choose to open the link.
 
 == Privacy ==
 
@@ -134,6 +134,9 @@ It stores your settings in your WordPress database. For each post it stores audi
 5. The audio status panel in the post editor.
 
 == Changelog ==
+
+= 1.0.3 =
+* Fix: Updated the Pro add-on links in settings and readme to point to https://kudometrics.com/wordpress-plugins/ai-text-to-speech.
 
 = 1.0.2 =
 * Updated plugin documentation, FAQ, and Pro add-on compatibility details.

@@ -535,7 +535,7 @@ $ai_tts_selected_types   = (array) AI_TTS_Player_Settings::get( 'post_types', [ 
                         <strong style="color: #1e293b; font-size: 14px;"><?php esc_html_e( 'Ready to upgrade to KudoMetrics Pro?', 'kudometrics-ai-text-to-speech' ); ?></strong>
                         <p style="margin: 4px 0 0; color: #64748b; font-size: 12.5px;"><?php esc_html_e( 'Install the Pro add-on, activate your license key, and keep all your current settings intact.', 'kudometrics-ai-text-to-speech' ); ?></p>
                     </div>
-                    <a href="<?php echo esc_url( 'https://kudometrics.com/ai-text-to-speech-pro/' ); ?>" target="_blank" rel="noopener noreferrer" class="button button-primary" style="background: #2563eb; border-color: #2563eb; font-weight: 700; padding: 7px 22px; font-size: 13.5px; height: auto;">
+                    <a href="<?php echo esc_url( 'https://kudometrics.com/wordpress-plugins/ai-text-to-speech' ); ?>" target="_blank" rel="noopener noreferrer" class="button button-primary" style="background: #2563eb; border-color: #2563eb; font-weight: 700; padding: 7px 22px; font-size: 13.5px; height: auto;">
                         <?php esc_html_e( 'Upgrade to Pro Now ➔', 'kudometrics-ai-text-to-speech' ); ?>
                     </a>
                 </div>
