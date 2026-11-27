@@ -1,0 +1,25 @@
+# Copyright (C) 2026 KudoMetrics
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Text-to-Speech: AI Text to Speech (TTS) & Audio Player for WordPress 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ai-text-to-speech-player\n"
+"POT-Creation-Date: 2026-09-07 10:00:00+00:00\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+
+#: ai-text-to-speech-player.php:6
+msgid "Text-to-Speech: AI Text to Speech (TTS) & Audio Player for WordPress"
+msgstr ""
+
+#: includes/class-privacy.php:24
+msgid "AI Text to Speech & Audio Player"
+msgstr ""
+
+#: includes/class-settings.php:20
+msgid "Listen to this article"
+msgstr ""
