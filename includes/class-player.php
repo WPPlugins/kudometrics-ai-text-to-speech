@@ -126,12 +126,15 @@ class AI_TTS_Player_Player {
             $custom_styles[] = "margin-left: 0 !important; margin-right: auto !important";
         }
 
+        $mobile_mode  = (string) AI_TTS_Player_Settings::get( 'mobile_view_mode', 'button_only' );
+        $mobile_class = ( 'button_only' === $mobile_mode ) ? ' ai-tts-mobile-button-only' : '';
+
         $style_attr = ! empty( $custom_styles ) ? implode( '; ', $custom_styles ) : '';
 
         ob_start();
         ?>
         <div id="<?php echo esc_attr( $player_id ); ?>" 
-             class="ai-tts-player-wrapper ai-tts-theme-<?php echo esc_attr( $theme ); ?> ai-tts-size-<?php echo esc_attr( $size ); ?> ai-tts-align-<?php echo esc_attr( $align ); ?>"<?php if ( ! empty( $style_attr ) ) : ?> style="<?php echo esc_attr( $style_attr ); ?>"<?php endif; ?> 
+             class="ai-tts-player-wrapper ai-tts-theme-<?php echo esc_attr( $theme ); ?> ai-tts-size-<?php echo esc_attr( $size ); ?> ai-tts-align-<?php echo esc_attr( $align ); ?><?php echo esc_attr( $mobile_class ); ?>"<?php if ( ! empty( $style_attr ) ) : ?> style="<?php echo esc_attr( $style_attr ); ?>"<?php endif; ?> 
              data-mode="<?php echo esc_attr( $data_mode ); ?>" 
              data-audio-url="<?php echo esc_url( $audio_url ); ?>"
              data-speech-text="<?php echo esc_attr( $speech_text ); ?>"

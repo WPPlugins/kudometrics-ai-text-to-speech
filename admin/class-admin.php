@@ -116,6 +116,13 @@ class AI_TTS_Player_Admin {
         }
 
         // Size & Dimensions
+        if ( isset( $_POST['mobile_view_mode'] ) ) {
+            $allowed_mobile_modes = [ 'button_only', 'full' ];
+            $mobile_mode = sanitize_key( wp_unslash( $_POST['mobile_view_mode'] ) );
+            if ( in_array( $mobile_mode, $allowed_mobile_modes, true ) ) {
+                AI_TTS_Player_Settings::set( 'mobile_view_mode', $mobile_mode );
+            }
+        }
         if ( isset( $_POST['player_max_width'] ) ) {
             AI_TTS_Player_Settings::set( 'player_max_width', sanitize_text_field( wp_unslash( $_POST['player_max_width'] ) ) );
         }

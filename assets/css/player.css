@@ -793,4 +793,84 @@
     .ai-tts-volume-stepped {
         padding: 2px 5px;
     }
+
+    /* Mobile View: Compact Single-Row Seekbar Player (Uses Desktop Theme Colors) */
+    .ai-tts-player-wrapper.ai-tts-mobile-button-only {
+        container-type: normal !important;
+        display: block !important;
+        width: 100% !important;
+        margin-top: 12px !important;
+        margin-bottom: 12px !important;
+    }
+    .ai-tts-player-wrapper.ai-tts-mobile-button-only .ai-tts-player-inner {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        gap: 12px !important;
+        padding: 8px 14px 8px 10px !important;
+        border-radius: var(--ai-tts-radius, 12px) !important;
+        width: 100% !important;
+    }
+    .ai-tts-player-wrapper.ai-tts-mobile-button-only .ai-tts-header {
+        width: auto !important;
+        max-width: none !important;
+        margin-bottom: 0 !important;
+        flex-shrink: 0 !important;
+    }
+    .ai-tts-player-wrapper.ai-tts-mobile-button-only .ai-tts-title-wrap {
+        display: none !important;
+    }
+    .ai-tts-player-wrapper.ai-tts-mobile-button-only .ai-tts-play-btn {
+        width: 34px !important;
+        height: 34px !important;
+        flex-shrink: 0 !important;
+    }
+    .ai-tts-player-wrapper.ai-tts-mobile-button-only .ai-tts-play-btn svg {
+        width: 16px !important;
+        height: 16px !important;
+    }
+    .ai-tts-player-wrapper.ai-tts-mobile-button-only .ai-tts-controls-bar {
+        display: flex !important;
+        flex: 1 !important;
+        width: auto !important;
+        min-width: 0 !important;
+        gap: 0 !important;
+    }
+    .ai-tts-player-wrapper.ai-tts-mobile-button-only .ai-tts-progress-wrap {
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 8px !important;
+        margin: 0 !important;
+    }
+    .ai-tts-player-wrapper.ai-tts-mobile-button-only .ai-tts-volume-wrap,
+    .ai-tts-player-wrapper.ai-tts-mobile-button-only .ai-tts-speed-selector {
+        display: none !important;
+    }
+    .ai-tts-player-wrapper.ai-tts-mobile-button-only .ai-tts-time-row {
+        display: contents !important;
+    }
+    .ai-tts-player-wrapper.ai-tts-mobile-button-only .ai-tts-current-time {
+        order: 1 !important;
+        flex-shrink: 0 !important;
+        font-size: 11px !important;
+        line-height: 1 !important;
+    }
+    .ai-tts-player-wrapper.ai-tts-mobile-button-only .ai-tts-progress-container {
+        order: 2 !important;
+        display: flex !important;
+        align-items: center !important;
+        flex: 1 !important;
+        min-width: 0 !important;
+        width: auto !important;
+        margin: 0 !important;
+    }
+    .ai-tts-player-wrapper.ai-tts-mobile-button-only .ai-tts-duration {
+        order: 3 !important;
+        flex-shrink: 0 !important;
+        font-size: 11px !important;
+        line-height: 1 !important;
+    }
 }

@@ -4,7 +4,7 @@ Tags: text to speech, audio player, tts, read aloud, voice reader
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -134,6 +134,10 @@ It stores your settings in your WordPress database. For each post it stores audi
 5. The audio status panel in the post editor.
 
 == Changelog ==
+
+= 1.0.5 =
+* New: Added Mobile View Layout setting (Compact Single-Row Seekbar Pill vs Full Player) for cleaner mobile display.
+* Improved: Mobile player now displays a sleek single-row pill with play button, centered seekbar, and timestamps using your selected desktop theme colors.
 
 = 1.0.4 =
 * Fix: Added proper WordPress admin notice handling (wp-header-end) and notice containment to ensure third-party plugin notices appear cleanly above the settings page.

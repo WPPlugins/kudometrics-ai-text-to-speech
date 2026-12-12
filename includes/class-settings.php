@@ -22,6 +22,7 @@ class AI_TTS_Player_Settings {
             'player_track_color'         => '#334155',
             'player_border_color'        => '#1e293b',
             'player_size'                => 'standard',
+            'mobile_view_mode'           => 'button_only',
             'player_max_width'           => '100%',
             'player_border_radius'       => '12px',
             'player_alignment'           => 'center',

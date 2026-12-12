@@ -697,3 +697,17 @@
     border-color: #1d4ed8 !important;
     color: #ffffff !important;
 }
+
+/* Suppress external admin notices on KudoMetrics pages */
+#wpbody-content > .notice:not(.kudometrics-notice),
+#wpbody-content > .updated:not(.kudometrics-notice),
+#wpbody-content > .update-nag,
+#wpbody-content > .error:not(.kudometrics-notice),
+#wpbody-content > div[class*="rocket"],
+#wpbody-content > div[class*="notice"]:not(.kudometrics-notice),
+.wrap ~ .notice,
+.wrap ~ .update-nag,
+.wrap ~ .updated,
+.wrap ~ .error {
+    display: none !important;
+}

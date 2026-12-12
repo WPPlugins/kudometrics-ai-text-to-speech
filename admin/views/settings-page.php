@@ -244,6 +244,17 @@ $ai_tts_selected_types   = (array) AI_TTS_Player_Settings::get( 'post_types', [ 
                 </tr>
 
                 <tr>
+                    <th><label for="mobile_view_mode"><?php esc_html_e( 'Mobile View Layout', 'kudometrics-ai-text-to-speech' ); ?></label></th>
+                    <td>
+                        <select name="mobile_view_mode" id="mobile_view_mode">
+                            <option value="button_only" <?php selected( AI_TTS_Player_Settings::get( 'mobile_view_mode', 'button_only' ), 'button_only' ); ?>><?php esc_html_e( 'Play Button Only (Clean Pill - Recommended for Mobile)', 'kudometrics-ai-text-to-speech' ); ?></option>
+                            <option value="full" <?php selected( AI_TTS_Player_Settings::get( 'mobile_view_mode', 'button_only' ), 'full' ); ?>><?php esc_html_e( 'Full Player (Same as Desktop)', 'kudometrics-ai-text-to-speech' ); ?></option>
+                        </select>
+                        <p class="description"><?php esc_html_e( 'Choose how the audio player appears on mobile devices (screens 768px and smaller).', 'kudometrics-ai-text-to-speech' ); ?></p>
+                    </td>
+                </tr>
+
+                <tr>
                     <th><label for="player_max_width"><?php esc_html_e( 'Player Width (Max)', 'kudometrics-ai-text-to-speech' ); ?></label></th>
                     <td>
                         <select name="player_max_width" id="player_max_width">
