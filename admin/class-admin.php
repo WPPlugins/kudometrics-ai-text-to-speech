@@ -10,6 +10,8 @@ class AI_TTS_Player_Admin {
     public static function init(): void {
         add_action( 'admin_menu', [ __CLASS__, 'register_admin_menu' ] );
         add_action( 'admin_init', [ __CLASS__, 'save_settings' ] );
+        add_action( 'admin_head', [ __CLASS__, 'suppress_external_admin_notices' ] );
+        add_action( 'in_admin_header', [ __CLASS__, 'suppress_external_admin_notices' ], 1 );
         add_action( 'add_meta_boxes', [ __CLASS__, 'register_meta_boxes' ] );
 
         // AJAX handlers
@@ -38,6 +40,18 @@ class AI_TTS_Player_Admin {
             'ai-tts-player',
             [ __CLASS__, 'render_settings_page' ]
         );
+    }
+
+    public static function suppress_external_admin_notices(): void {
+        $screen = get_current_screen();
+        if ( ! $screen || false === strpos( $screen->id, 'ai-tts-player' ) ) {
+            return;
+        }
+
+        remove_all_actions( 'admin_notices' );
+        remove_all_actions( 'all_admin_notices' );
+        remove_all_actions( 'user_admin_notices' );
+        remove_all_actions( 'network_admin_notices' );
     }
 
     public static function render_settings_page(): void {

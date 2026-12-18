@@ -14,9 +14,10 @@ $ai_tts_selected_types   = (array) AI_TTS_Player_Settings::get( 'post_types', [ 
 <div class="wrap ai-tts-admin-wrap">
     <h1 class="wp-heading-inline"><?php echo esc_html( get_admin_page_title() ); ?></h1>
     <hr class="wp-header-end">
-    <p class="ai-tts-admin-subtitle" style="font-size: 14px; color: #50575e; margin: 10px 0 20px; line-height: 1.5;">
+    <p class="ai-tts-admin-subtitle" style="font-size: 14px; color: #50575e; margin: 4px 0 16px; line-height: 1.5;">
         <?php esc_html_e( 'Turn your written blog posts into audio so visitors can listen with one click. Listening keeps visitors on your website longer, helping more people discover and enjoy your articles.', 'kudometrics-ai-text-to-speech' ); ?>
     </p>
+    <?php settings_errors( 'ai_tts_player' ); ?>
 
     <?php if ( defined( 'KUDOMETRICS_TTS_PRO_VERSION' ) ) : ?>
         <!-- Pro Active Notice Bar (Matching Pro Page UI Design) -->

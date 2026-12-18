@@ -10,14 +10,17 @@
 .ai-tts-admin-wrap h1 {
     font-size: 22px;
     font-weight: 600;
-    margin: 0 0 16px 0;
+    margin: 0 0 4px 0;
+    padding: 0;
     color: #1d2327;
 }
 
 .ai-tts-admin-wrap hr.wp-header-end {
-    margin: 12px 0 16px 0;
-    border: 0;
-    height: 1px;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    height: 0 !important;
+    visibility: hidden !important;
 }
 
 .ai-tts-tabs-nav .notice,

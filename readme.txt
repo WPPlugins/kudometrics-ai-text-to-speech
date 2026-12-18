@@ -4,7 +4,7 @@ Tags: text to speech, audio player, tts, read aloud, voice reader
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -130,10 +130,12 @@ It stores your settings in your WordPress database. For each post it stores audi
 1. The General tab, where you choose your voice and the post types that show the player.
 2. The Audio Player tab, with theme choices, colors and a live preview.
 3. The Audio Storage tab with the local storage checks.
-4. The audio player on a post.
-5. The audio status panel in the post editor.
+4. The Advanced & Privacy tab for diagnostic error logging and uninstall clean-up.
 
 == Changelog ==
+
+= 1.0.6 =
+* Fix: Suppressed third-party plugin admin notices on the AI Text to Speech settings page while preserving plugin settings notices, and tightened heading spacing.
 
 = 1.0.5 =
 * New: Added Mobile View Layout setting (Compact Single-Row Seekbar Pill vs Full Player) for cleaner mobile display.
